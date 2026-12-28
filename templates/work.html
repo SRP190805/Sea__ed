@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block body %}
+<h1 class="h3">{{ {'encrypt':'Encrypt a file','decrypt':'Decrypt a file','inspect':'Read a label'}[mode] }}</h1>
+<form method="post" enctype="multipart/form-data" class="vstack gap-3">
+<input type="hidden" name="csrf" value="{{session.csrf}}">
+<label>File (up to 20 MB)<input class="form-control" type="file" name="file" required></label>
+{% if mode != 'inspect' %}<label>Password<input class="form-control" type="password" name="password" required></label>{% endif %}
+{% if mode == 'encrypt' %}<label>Confirm password<input class="form-control" type="password" name="confirm" required></label>
+<div class="envelope vstack gap-2"><b>Public label. Do not put secrets here.</b>
+<input class="form-control" name="to" maxlength="80" placeholder="To: Priya, Accounts">
+<input class="form-control" name="note" maxlength="200" placeholder="Note: March salary sheet"></div>{% endif %}
+<button class="btn btn-dark">{{ {'encrypt':'Encrypt file','decrypt':'Decrypt file','inspect':'Read label'}[mode] }}</button>
+{% if mode == 'inspect' %}<button class="btn btn-outline-danger" formaction="/tamper">Make a forged copy (demo)</button>{% endif %}
+</form>
+{% if label is not none %}<div class="envelope mt-4"><p>To: <b>{{label.to}}</b></p><p>Note: {{label.note}}</p>
+<small>Not yet verified. Only a successful decrypt proves the label is original.</small></div>{% endif %}
+{% endblock %}

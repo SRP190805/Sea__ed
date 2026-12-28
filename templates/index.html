@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}
+<div class="envelope mb-4"><h1>Lock the file. Label the envelope.</h1>
+<p>Anyone can read the label. Nobody can change it without the file refusing to open.</p>
+<a class="btn btn-dark me-2" href="/encrypt">Encrypt file</a><a class="btn btn-outline-dark" href="/decrypt">Decrypt file</a></div>
+<p><b>{{enc}}</b> files encrypted, <b>{{dec}}</b> files decrypted</p>
+<h2 class="h5">Recent activity</h2>{% include "table.html" %}{% endblock %}

@@ -1,0 +1,3 @@
+{% if rows %}<div class="table-responsive"><table class="table"><tr><th>File<th>Action<th>Bytes<th>Result<th>Time (UTC)</tr>
+{% for r in rows %}<tr><td>{{r.original_filename}}<td>{{r.operation_type}}<td>{{r.file_size}}<td>{{r.operation_status}}<td>{{r.created_at.strftime('%d %b %H:%M')}}</tr>{% endfor %}</table></div>
+{% else %}<p>No activity yet. Encrypt a file to begin.</p>{% endif %}
