@@ -16,6 +16,7 @@ but authenticated, so any edit makes decryption fail.
     python -m pytest
 
 ## Features
+Wax seal code: compare a short fingerprint with the sender to detect a swapped file.
 Encrypt, decrypt, read label, forged-copy demo, history, dashboard counts.
 
 ## Structure
@@ -32,8 +33,8 @@ Encrypt, decrypt, read label, forged-copy demo, history, dashboard counts.
 Login and multi-user, settings, chunked encryption for large files, screenshots.
 
 ## Screenshots
-![Dashboard](docs/screenshots/01-dashboard.png)
-![Encrypt](docs/screenshots/02-encrypt.png)
-![Label](docs/screenshots/03-label.png)
-![Forged file rejected](docs/screenshots/04-rejected.png)
-![History](docs/screenshots/05-history.png)
+![Dashboard](docs/screenshots/app-dashboard.png)
+![Encrypt](docs/screenshots/app-encrypt.png)
+![Result](docs/screenshots/app-result.png)
+
+Full report: [docs/Project_Report.pdf](docs/Project_Report.pdf)
