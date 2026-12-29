@@ -4,7 +4,10 @@
 <input type="hidden" name="csrf" value="{{session.csrf}}">
 <label>File (up to 20 MB)<input class="form-control" type="file" name="file" required></label>
 {% if mode != 'inspect' %}<label>Password<input class="form-control" type="password" name="password" required></label>{% endif %}
-{% if mode == 'encrypt' %}<label>Confirm password<input class="form-control" type="password" name="confirm" required></label>
+{% if mode != 'inspect' %}<label class="form-check-label"><input type="checkbox" class="form-check-input" id="show"> Show password</label>{% endif %}
+{% if mode == 'encrypt' %}<button type="button" class="btn btn-outline-secondary" id="generate">Generate a strong password</button>
+<small>Save it somewhere safe. A lost password cannot be recovered.</small>
+<label>Confirm password<input class="form-control" type="password" name="confirm" required></label>
 <div class="envelope vstack gap-2"><b>Public label. Do not put secrets here.</b>
 <input class="form-control" name="to" maxlength="80" placeholder="To: Priya, Accounts">
 <input class="form-control" name="note" maxlength="200" placeholder="Note: March salary sheet"></div>{% endif %}
@@ -13,4 +16,5 @@
 </form>
 {% if label is not none %}<div class="envelope mt-4"><p>To: <b>{{label.to}}</b></p><p>Note: {{label.note}}</p>
 <small>Not yet verified. Only a successful decrypt proves the label is original.</small></div>{% endif %}
+<script src="/static/script.js"></script>
 {% endblock %}
