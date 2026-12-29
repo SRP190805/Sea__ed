@@ -30,3 +30,10 @@ Encrypt, decrypt, read label, forged-copy demo, history, dashboard counts.
 
 ## Future work
 Login and multi-user, settings, chunked encryption for large files, screenshots.
+
+## Screenshots
+![Dashboard](docs/screenshots/01-dashboard.png)
+![Encrypt](docs/screenshots/02-encrypt.png)
+![Label](docs/screenshots/03-label.png)
+![Forged file rejected](docs/screenshots/04-rejected.png)
+![History](docs/screenshots/05-history.png)
