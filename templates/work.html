@@ -15,6 +15,7 @@
 {% if mode == 'inspect' %}<button class="btn btn-outline-danger" formaction="/tamper">Make a forged copy (demo)</button>{% endif %}
 </form>
 {% if label is not none %}<div class="envelope mt-4"><p>To: <b>{{label.to}}</b></p><p>Note: {{label.note}}</p>
+<p>Wax seal code: <code class="fs-5">{{code}}</code><br>Ask the sender for their code. If it differs, this is not the envelope they sent.</p>
 <small>Not yet verified. Only a successful decrypt proves the label is original.</small></div>{% endif %}
 <script src="/static/script.js"></script>
 {% endblock %}

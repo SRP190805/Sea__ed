@@ -1,4 +1,4 @@
-import io, os, secrets
+import hashlib, io, os, secrets
 from flask import Flask, render_template, request, send_file, session, abort, flash
 from werkzeug.utils import secure_filename
 from database.models import db, FileOperation
@@ -29,6 +29,11 @@ def log(name, kind, size, ok):
                    file_size=size, operation_status="Success" if ok else "Failed"))
     db.session.commit()
 
+def seal_code(data):
+    """Short fingerprint of the whole envelope, to compare over a phone call."""
+    h = hashlib.sha256(data).hexdigest()[:16].upper()
+    return "-".join(h[i:i+4] for i in range(0, 16, 4))
+
 def download(data, name):
     return send_file(io.BytesIO(data), as_attachment=True, download_name=name,
                      mimetype="application/octet-stream")
@@ -47,7 +52,7 @@ def history():
 
 @app.route("/<any(encrypt,decrypt,inspect):mode>", methods=["GET", "POST"])
 def work(mode):
-    label = None
+    label = code = None
     if request.method == "POST":
         f = request.files.get("file")
         name = secure_filename(f.filename) if f else ""
@@ -57,7 +62,7 @@ def work(mode):
             if not name:
                 raise ValueError("Choose a file first.")
             if mode == "inspect":
-                label = parse(data)[2]
+                label, code = parse(data)[2], seal_code(data)
             elif mode == "encrypt":
                 if len(pw) < 8 or pw != request.form.get("confirm"):
                     raise ValueError("Passwords must match and have 8 or more characters.")
@@ -76,7 +81,7 @@ def work(mode):
                 return download(plain, secure_filename(original) or "restored")
         except ValueError as e:
             flash(str(e))
-    return render_template("work.html", mode=mode, label=label)
+    return render_template("work.html", mode=mode, label=label, code=code)
 
 @app.route("/tamper", methods=["POST"])
 def tamper():

@@ -21,3 +21,10 @@ def test_invalid_file_rejected():
 
 def test_missing_csrf_rejected():
     assert app.test_client().post("/encrypt").status_code == 400
+
+def test_wax_seal_code_changes_with_the_file():
+    c = app.test_client()
+    seal = lambda: post(c, "/encrypt", password="12345678", confirm="12345678").data
+    code = lambda blob: re.search(r"([0-9A-F]{4}-){3}[0-9A-F]{4}", post(c, "/inspect", blob).text).group()
+    first = seal()
+    assert code(first) == code(first) != code(seal())
