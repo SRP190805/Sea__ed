@@ -1,4 +1,4 @@
-import io, secrets
+import io, os, secrets
 from flask import Flask, render_template, request, send_file, session, abort, flash
 from werkzeug.utils import secure_filename
 from database.models import db, FileOperation
@@ -8,7 +8,7 @@ from encryption.decrypt import unseal
 
 app = Flask(__name__)
 app.config.update(SECRET_KEY=secrets.token_hex(32), MAX_CONTENT_LENGTH=20*1024*1024,
-                  SQLALCHEMY_DATABASE_URI="sqlite:///database.db")
+                  SQLALCHEMY_DATABASE_URI=os.environ.get("DATABASE_URL", "sqlite:///database.db"))
 db.init_app(app)
 with app.app_context():
     db.create_all()
@@ -18,6 +18,11 @@ def csrf():
     session.setdefault("csrf", secrets.token_hex(16))
     if request.method == "POST" and request.form.get("csrf") != session["csrf"]:
         abort(400)
+
+@app.errorhandler(413)
+def too_large(_):
+    flash("That file is too large. The limit is 20 MB.")
+    return render_template("work.html", mode="encrypt", label=None), 413
 
 def log(name, kind, size, ok):
     db.session.add(FileOperation(original_filename=name, operation_type=kind,
